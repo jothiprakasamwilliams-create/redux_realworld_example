@@ -32,7 +32,8 @@ const promiseMiddleware = store => next => action => {
         }
         console.log('ERROR', error);
         action.error = true;
-        action.payload = error.response.body;
+        action.payload = error.response ? error.response.body :
+          { errors: { 'Network Error': ['Server is unreachable. Please try again later.'] } };
         if (!action.skipTracking) {
           store.dispatch({ type: ASYNC_END, promise: action.payload });
         }

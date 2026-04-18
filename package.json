@@ -3,8 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "devDependencies": {
+    "@testing-library/jest-dom": "^4.2.4",
+    "@testing-library/react": "^9.5.0",
+    "@testing-library/user-event": "^13.5.0",
     "cross-env": "^5.1.4",
-    "react-scripts": "1.1.1"
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-react": "^7.37.5",
+    "prettier": "^3.8.3",
+    "react-scripts": "1.1.1",
+    "react-test-renderer": "^16.14.0"
   },
   "dependencies": {
     "history": "^4.6.3",
@@ -26,6 +34,10 @@
     "start": "cross-env PORT=4100 react-scripts start",
     "build": "react-scripts build",
     "test": "cross-env PORT=4100 react-scripts test --env=jsdom",
+    "test:coverage": "cross-env CI=true PORT=4100 react-scripts test --env=jsdom --coverage --verbose",
+    "lint": "eslint \"src/**/*.js\"",
+    "lint:fix": "eslint \"src/**/*.js\" --fix",
+    "format": "prettier --write \"src/**/*.js\"",
     "eject": "react-scripts eject"
   }
 }

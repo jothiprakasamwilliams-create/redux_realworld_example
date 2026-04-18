@@ -50,9 +50,9 @@ export default (state = {}, action) => {
       return {
         ...state,
         pager: action.pager,
-        tags: action.payload[0].tags,
-        articles: action.payload[1].articles,
-        articlesCount: action.payload[1].articlesCount,
+        tags: Array.isArray(action.payload) && action.payload[0] ? action.payload[0].tags : [],
+        articles: Array.isArray(action.payload) && action.payload[1] ? action.payload[1].articles : [],
+        articlesCount: Array.isArray(action.payload) && action.payload[1] ? action.payload[1].articlesCount : 0,
         currentPage: 0,
         tab: action.tab
       };
